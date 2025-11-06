@@ -1,0 +1,173 @@
+:root {
+  --easy-color: #16a34a;
+  --medium-color: #facc15;
+  --hard-color: #dc2626;
+}
+
+/* Fade animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Task styling */
+.task-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  background-color: #f9fafb;
+  border-left: 6px solid transparent;
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+.task-item.easy { border-left-color: var(--easy-color); }
+.task-item.medium { border-left-color: var(--medium-color); }
+.task-item.hard { border-left-color: var(--hard-color); }
+
+.task-text.completed {
+  text-decoration: line-through;
+  color: #9ca3af;
+}
+
+.task-actions button {
+  margin-left: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.task-actions i {
+  margin-right: 0.25rem;
+}
+/* ===============================
+   RESPONSIVE DESIGN
+================================*/
+
+/* Tablet View */
+@media (max-width: 992px) {
+  body {
+    padding: 15px;
+  }
+
+  .todo-container {
+    width: 90%;
+    margin: 0 auto;
+  }
+
+  header h1 {
+    font-size: 1.6rem;
+    text-align: center;
+  }
+
+  .task-input {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .task-input input,
+  .task-input select,
+  .task-input button {
+    width: 100%;
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .filters button {
+    font-size: 0.9rem;
+    padding: 0.4rem 0.8rem;
+  }
+
+  .task-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .task-actions {
+    align-self: flex-end;
+  }
+
+  .modal-content {
+    width: 85%;
+  }
+}
+
+/* Mobile View */
+@media (max-width: 600px) {
+  body {
+    padding: 10px;
+    font-size: 0.95rem;
+  }
+
+  header h1 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+  }
+
+  .todo-container {
+    width: 100%;
+    padding: 10px;
+  }
+
+  .task-input {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .task-input input,
+  .task-input select,
+  .task-input button {
+    width: 100%;
+    font-size: 0.9rem;
+  }
+
+  .filters {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+  }
+
+  .task-item {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0.6rem;
+  }
+
+  .task-text {
+    font-size: 0.9rem;
+  }
+
+  .task-actions {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+  }
+
+  .task-actions button {
+    font-size: 0.85rem;
+  }
+
+  .modal-content {
+    width: 90%;
+    padding: 1rem;
+  }
+
+  .modal-content input {
+    width: 100%;
+    font-size: 0.9rem;
+  }
+
+  .modal-content button {
+    width: 100%;
+  }
+}
